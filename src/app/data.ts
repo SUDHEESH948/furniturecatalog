@@ -28,10 +28,10 @@ export const catalogs = groups.map(([name, items], index) => {
 export type Catalog = typeof catalogs[number];
 const featuredPieces: Record<string, { name: string; price: number; original: number; images: string[]; dimensions: string }> = {
   "0/0/0": { name: "Oslo Three-Seater Sofa", price: 48500, original: 56900, images: ["oslo-main", "sofa-1", "sofa-2", "sofa-3"], dimensions: "220 × 90 × 84 cm" },
-  "0/0/1": { name: "Luna Two-Seater Sofa", price: 36500, original: 42900, images: ["related-0", "detail-0"], dimensions: "170 × 86 × 82 cm" },
-  "0/4/0": { name: "Oslo Lounge Chair", price: 18500, original: 21900, images: ["related-1", "piece-0", "detail-0"], dimensions: "71 × 77 × 79 cm" },
-  "0/6/0": { name: "Terra Coffee Table", price: 14900, original: 17900, images: ["related-2", "detail-11"], dimensions: "95 × 95 × 41 cm" },
-  "2/6/0": { name: "Linea Sideboard", price: 32500, original: 38500, images: ["related-3", "piece-5", "detail-5"], dimensions: "160 × 44 × 79 cm" },
+  "0/0/1": { name: "Luna Two-Seater Sofa", price: 36500, original: 42900, images: ["related-0"], dimensions: "170 × 86 × 82 cm" },
+  "0/4/0": { name: "Oslo Lounge Chair", price: 18500, original: 21900, images: ["related-1"], dimensions: "71 × 77 × 79 cm" },
+  "0/6/0": { name: "Terra Coffee Table", price: 14900, original: 17900, images: ["related-2"], dimensions: "95 × 95 × 41 cm" },
+  "2/6/0": { name: "Linea Sideboard", price: 32500, original: 38500, images: ["related-3"], dimensions: "160 × 44 × 79 cm" },
 };
 const studioNames = ["Oslo", "Luna", "Terra", "Linea", "Arden", "Siena"];
 const singular = (name: string) => name.replace(/Shelves$/, "Shelf").replace(/Benches$/, "Bench").replace(/Wardrobes$/, "Wardrobe").replace(/([^s])s$/, "$1");
@@ -42,9 +42,8 @@ export const products = catalogs.flatMap((catalog, ci) => catalog.collections.fl
   const material = ci === 0 && si < 6 ? ["Fabric", "Leather"][variant % 2] : ci === 10 && si < 3 ? "Metal" : ci === 4 ? "Rattan" : ["Solid Wood", "Engineered Wood"][variant % 2];
   const price = ci === 11 ? null : featured?.price ?? 8500 + ci * 1700 + si * 3900 + variant * 8200;
   const offer = ci > 0 && ci <= 5 && si === 0 && variant === 0;
-  const family = ci === 0 && si >= 6 ? (si <= 7 ? 11 : 5) : ci === 2 && si >= 5 ? 5 : ci;
-  const familyImages = ["piece-" + family, "room-" + family, "detail-" + family];
-  const images = catalog.id === "bedroom" ? [collection.image] : (featured?.images ?? (ci === 0 && si < 3 ? ["room-0", "sofa-3"] : variant % 2 ? [familyImages[1], familyImages[0], familyImages[2]] : familyImages)).map(photo);
+  const primaryImage = variant === 0 ? collection.image : photo("product-" + catalog.id + "-" + collection.id + "-" + variant);
+  const images = featured ? featured.images.map(photo) : [primaryImage];
   return { id: slug(name) + (oslo ? "" : "-" + ci + "-" + si + "-" + variant), name, sku: oslo ? "FL-SOF-1034" : "FL-" + (ci + 10) + (si + 10) + (variant + 10), catalog: catalog.id, collection: collection.id, images, material, wood: ci === 4 ? "Outdoor-grade teak" : variant % 2 ? "Engineered oak" : "Solid oak", dimensions: featured?.dimensions ?? (85 + si * 12 + ci * 4) + " × " + (45 + si * 4) + " × " + (70 + ci * 3) + " cm", price, original: featured?.original ?? (offer && price ? Math.round(price / .84 / 100) * 100 : null), stock: oslo || (ci + si + variant) % 4 !== 3, warranty: "12 months", custom: ci !== 10, description: oslo ? "A contemporary three-seater sofa with clean lines, deep seating and plush comfort. Natural textures and a tailored silhouette make it an easy fit for modern homes." : "Part of the " + catalog.name + " collection, the " + name + " is designed for everyday use with simple proportions and tactile finishes." };
 })));
 export type Product = typeof products[number];
