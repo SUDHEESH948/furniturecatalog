@@ -17,7 +17,24 @@ const groups = [
 ];
 export const finishes = [{ name: "Natural", color: "#c8a680" }, { name: "Walnut", color: "#87563b" }, { name: "Smoked Oak", color: "#686055" }];
 export const colours = [{ name: "Sand Beige", color: "#d6b99c" }, { name: "Warm Grey", color: "#bdb5aa" }, { name: "Stone", color: "#817970" }, { name: "Olive", color: "#79774b" }, { name: "Terracotta", color: "#a24f2b" }, { name: "Ink Blue", color: "#304b5d" }];
-export const catalogs = groups.map(([name, items], index) => ({ name, id: slug(name), image: photo("room-" + index), collections: items.split("|").map(name => ({ name, id: slug(name) })) }));
+const bedroomCovers: Record<string, string> = {
+  "single-beds": photo("bedroom-single-beds"),
+  "double-beds": photo("bedroom-double-beds"),
+  "queen-beds": photo("bedroom-queen-beds"),
+  "king-beds": photo("bedroom-king-beds"),
+  "storage-beds": photo("bedroom-storage-beds"),
+  "bedside-tables": photo("bedroom-bedside-tables"),
+  "dressing-tables": photo("bedroom-dressing-tables"),
+  "chest-of-drawers": photo("bedroom-chest-of-drawers"),
+};
+export const catalogs = groups.map(([name, items], index) => {
+  const id = slug(name);
+  const collections = items.split("|").map(collectionName => {
+    const collectionId = slug(collectionName);
+    return { name: collectionName, id: collectionId, image: id === "bedroom" ? bedroomCovers[collectionId] : undefined };
+  });
+  return { name, id, image: photo("room-" + index), collections };
+});
 export type Catalog = typeof catalogs[number];
 const featuredPieces: Record<string, { name: string; price: number; original: number; images: string[]; dimensions: string }> = {
   "0/0/0": { name: "Oslo Three-Seater Sofa", price: 48500, original: 56900, images: ["oslo-main", "sofa-1", "sofa-2", "sofa-3"], dimensions: "220 × 90 × 84 cm" },
@@ -37,7 +54,7 @@ export const products = catalogs.flatMap((catalog, ci) => catalog.collections.fl
   const offer = ci > 0 && ci <= 5 && si === 0 && variant === 0;
   const family = ci === 0 && si >= 6 ? (si <= 7 ? 11 : 5) : ci === 2 && si >= 5 ? 5 : ci;
   const familyImages = ["piece-" + family, "room-" + family, "detail-" + family];
-  const images = (featured?.images ?? (ci === 0 && si < 3 ? ["room-0", "sofa-3"] : variant % 2 ? [familyImages[1], familyImages[0], familyImages[2]] : familyImages)).map(photo);
+  const images = collection.image ? [collection.image] : (featured?.images ?? (ci === 0 && si < 3 ? ["room-0", "sofa-3"] : variant % 2 ? [familyImages[1], familyImages[0], familyImages[2]] : familyImages)).map(photo);
   return { id: slug(name) + (oslo ? "" : "-" + ci + "-" + si + "-" + variant), name, sku: oslo ? "FL-SOF-1034" : "FL-" + (ci + 10) + (si + 10) + (variant + 10), catalog: catalog.id, collection: collection.id, images, material, wood: ci === 4 ? "Outdoor-grade teak" : variant % 2 ? "Engineered oak" : "Solid oak", dimensions: featured?.dimensions ?? (85 + si * 12 + ci * 4) + " × " + (45 + si * 4) + " × " + (70 + ci * 3) + " cm", price, original: featured?.original ?? (offer && price ? Math.round(price / .84 / 100) * 100 : null), stock: oslo || (ci + si + variant) % 4 !== 3, warranty: "12 months", custom: ci !== 10, description: oslo ? "A contemporary three-seater sofa with clean lines, deep seating and plush comfort. Natural textures and a tailored silhouette make it an easy fit for modern homes." : "Part of the " + catalog.name + " collection, the " + name + " is designed for everyday use with simple proportions and tactile finishes." };
 })));
 export type Product = typeof products[number];
