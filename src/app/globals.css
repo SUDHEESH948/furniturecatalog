@@ -60,6 +60,8 @@ header{position:relative;background:#f8f5f1;z-index:5;border-bottom:1px solid va
 .nav-end{margin-left:auto;white-space:nowrap;gap:clamp(12px,2.4vw,40px)}
 .picture{position:relative;overflow:hidden;background:#e9e0d6}
 .picture img{object-fit:cover}
+.white-product-image{background:#fff}
+.white-product-image img{object-fit:contain}
 .hero{min-height:325px;position:relative;isolation:isolate;display:grid;align-items:center}
 .hero>.picture{position:absolute;inset:0;z-index:-2}
 .hero>.picture img{object-position:center 56%}

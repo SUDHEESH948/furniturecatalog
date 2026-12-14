@@ -2,12 +2,12 @@ export const company = { name: "FORMA.", descriptor: "Furniture & Interiors", ta
 export const slug = (name: string) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const photo = (name: string) => "/photos/" + name + ".webp";
 const whiteProductImages: Record<string, string | string[]> = {
-  sofas: ["three-seater-sofa.png", "wooden-sofa.png", "sofa-set.png", "sectional-sofa.png", "image1.png"], "sofa-sets": "sofa-set.png", "sectional-sofas": "sectional-sofa.png", recliners: "recliner.png", "lounge-chairs": "cane-chair.png", "accent-chairs": "accent-chair.png", "coffee-tables": "coffee-table.png", "side-tables": "side-table.png", "tv-units": "tv-console.png", ottomans: "ottoman.png",
+  sofas: ["image1.png", "three-seater-sofa.png", "wooden-sofa.png", "sofa-set.png", "sectional-sofa.png"], "sofa-sets": "sofa-set.png", "sectional-sofas": "sectional-sofa.png", recliners: "recliner.png", "lounge-chairs": "cane-chair.png", "accent-chairs": "accent-chair.png", "coffee-tables": "coffee-table.png", "side-tables": "side-table.png", "tv-units": "tv-console.png", ottomans: "ottoman.png",
   "single-beds": "image2.png", "double-beds": "image2.png", "queen-beds": "image2.png", "king-beds": "image2.png", "storage-beds": "image2.png", "bedside-tables": "side-table.png",
   "dining-tables": "dining-table.png", "dining-chairs": "cane-chair.png", "dining-sets": "dining-set.png", "crockery-units": "cabinet.png", sideboards: "sideboard.png",
-  "study-tables": "writing-desk.png", "computer-desks": "office-desk.png", "office-chairs": "accent-chair.png", "executive-chairs": "accent-chair.png", "filing-cabinets": "cabinet.png",
+  "study-tables": "office-desk.png", "computer-desks": "writing-desk.png", "office-chairs": "accent-chair.png", "executive-chairs": "accent-chair.png", "filing-cabinets": "cabinet.png",
   "garden-chairs": "cane-chair.png", "outdoor-sofas": "outdoor-furniture.png", "patio-tables": "dining-table.png",
-  "storage-cabinets": "cabinet.png", "display-cabinets": "cabinet.png", "multipurpose-cabinets": "cabinet.png",
+  "storage-cabinets": "sideboard.png", "display-cabinets": "cabinet.png", "multipurpose-cabinets": "cabinet.png",
 };
 const whiteProductPhoto = (collectionId: string, variant = 0) => {
   const image = whiteProductImages[collectionId];

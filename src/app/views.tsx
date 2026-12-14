@@ -8,7 +8,7 @@ import { Share, Tabs, WhatsApp } from "./chrome";
 import { makePdf, useShowroom } from "./showroom";
 
 export function Picture({ src, alt = "", className = "", priority = false, sizes = "(max-width: 720px) 100vw, (max-width: 1200px) 50vw, 33vw" }: { src: string; alt?: string; className?: string; priority?: boolean; sizes?: string }) {
-  return <div className={"picture " + className}><Image fill src={src} alt={alt} preload={priority} sizes={sizes}/></div>;
+  return <div className={"picture " + (src.startsWith("/photos/wimage/") ? "white-product-image " : "") + className}><Image fill src={src} alt={alt} preload={priority} sizes={sizes} quality={95}/></div>;
 }
 export function Crumbs({ parts }: { parts: [string, string?][] }) {
   return <nav className="crumbs" aria-label="Breadcrumb"><Link href="/" aria-label="Home"><House size={16}/></Link>{parts.map(([label,href]) => <span key={label}><ChevronRight size={13}/>{href ? <Link href={href}>{label}</Link> : label}</span>)}</nav>;
@@ -23,11 +23,11 @@ export function Home() {
   const current = heroSlides[slide];
   return <><section className="hero"><Picture src={current.image} priority={slide === 0} className={slide ? "alternate-hero" : ""} sizes="100vw"/><div className="hero-content wrap"><h1>{current.title}</h1><p>{current.description}</p><div className="actions"><Link className="button primary" href={current.href}>{current.label}<ArrowRight size={19}/></Link><WhatsApp/></div><div className="dots" aria-label="Showroom slides">{heroSlides.map((item,i) => <button title={item.title} key={item.title} aria-label={item.title} aria-pressed={i === slide} onClick={() => setSlide(i)}/>)}</div></div></section><Tabs active="Catalogs"/><CatalogGrid/></>;
 }
-function Tile({ title, image, href, children }: { title: string; image: string; href: string; children: ReactNode }) {
-  return <Link className="tile" href={href}><Picture src={image} alt={title} sizes="(max-width: 720px) 50vw, (max-width: 1279px) 30vw, 17vw"/><div className="tile-body"><div><h3>{title}</h3><p>{children}</p></div><span className="tile-arrow"><ArrowRight size={15}/></span></div></Link>;
+function Tile({ title, image, href, children, sizes = "(max-width: 720px) 50vw, (max-width: 1279px) 30vw, 17vw" }: { title: string; image: string; href: string; children: ReactNode; sizes?: string }) {
+  return <Link className="tile" href={href}><Picture src={image} alt={title} sizes={sizes}/><div className="tile-body"><div><h3>{title}</h3><p>{children}</p></div><span className="tile-arrow"><ArrowRight size={15}/></span></div></Link>;
 }
 export function CatalogGrid() {
-  return <section className="wrap catalog-section"><div className="section-title"><h2>Browse Our Catalogs</h2></div><div className="catalog-grid main-catalog-grid">{mainCatalogs.map(c => <Tile key={c.id} href={"/catalogs/" + c.id} image={c.image} title={c.name}>{c.collections.length} Collections · {findProducts(c.id).length} Products</Tile>)}</div></section>;
+  return <section className="wrap catalog-section"><div className="section-title"><h2>Browse Our Catalogs</h2></div><div className="catalog-grid main-catalog-grid">{mainCatalogs.map(c => <Tile key={c.id} href={"/catalogs/" + c.id} image={c.image} title={c.name} sizes="(max-width: 560px) 50vw, (max-width: 1020px) 47vw, (max-width: 1279px) 30vw, 33vw">{c.collections.length} Collections · {findProducts(c.id).length} Products</Tile>)}</div></section>;
 }
 function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (query: string) => void; placeholder: string }) {
   return <label className="search-box"><Search size={17}/><input type="search" aria-label={placeholder} placeholder={placeholder} value={value} onChange={e => onChange(e.target.value)}/></label>;
