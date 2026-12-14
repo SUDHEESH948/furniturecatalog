@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Armchair, ArrowLeftRight, ArrowRight, Award, ChevronDown, Download, Headset, Heart, House, Images, LayoutGrid, Menu, MessageCircle, Phone, Printer, Search, Share2, ShieldCheck, ShoppingBag, Tag, Trash2, Truck, X, Wrench } from "lucide-react";
-import { catalogs, company, money, offers, productMatches, products, projects } from "./data";
+import { company, mainCatalogs, money, offers, productMatches, products, projects } from "./data";
 import { makePdf, useShowroom, whatsapp } from "./showroom";
 
 export function WhatsApp({ text = "Hello, I’d like to enquire about the FORMA furniture catalog.", children = "WhatsApp Inquiry", className = "button" }: { text?: string; children?: ReactNode; className?: string }) {
@@ -25,7 +25,7 @@ export function Share({ label = "Share", title = company.name, path }: { label?:
   return <button className="button" onClick={share} aria-label={label || "Share catalog"} title={label || "Share catalog"}><Share2 size={17}/>{copied ? "Copied" : label}</button>;
 }
 export function Tabs({ active }: { active: string }) {
-  return <nav className="tabs wrap" aria-label="Showroom sections">{[[LayoutGrid,"Catalogs",catalogs.length,"/catalogs"],[Images,"Projects",projects.length,"/projects"],[Tag,"Offers",offers.length,"/offers"]].map(([Icon, name, count, href]) => {
+  return <nav className="tabs wrap" aria-label="Showroom sections">{[[LayoutGrid,"Catalogs",mainCatalogs.length,"/catalogs"],[Images,"Projects",projects.length,"/projects"],[Tag,"Offers",offers.length,"/offers"]].map(([Icon, name, count, href]) => {
     const TabIcon = Icon as typeof LayoutGrid;
     return <Link key={String(name)} href={String(href)} aria-current={active === name ? "page" : undefined}><TabIcon size={25}/>{String(name)} ({String(count)})</Link>;
   })}</nav>;
@@ -55,10 +55,10 @@ export function Chrome({ children }: { children: ReactNode }) {
         </div>
       </div>
       <nav className="secondary-nav wrap" aria-label="Catalog categories">
-        <details><summary><Menu size={18}/> All Catalogs <ChevronDown size={14}/></summary><div className="nav-menu"><Link href="/catalogs">Browse all catalogs</Link>{catalogs.map(c => <Link key={c.id} href={"/catalogs/" + c.id}>{c.name}</Link>)}</div></details>
-        {catalogs.slice(0,5).map(c => <div className="category-nav" key={c.id}><Link href={"/catalogs/" + c.id}>{c.name}<ChevronDown size={14}/></Link><div className="nav-menu">{c.collections.map(s => <Link key={s.id} href={"/catalogs/" + c.id + "/" + s.id}>{s.name}</Link>)}</div></div>)}
-        <details><summary>More <ChevronDown size={14}/></summary><div className="nav-menu">{catalogs.slice(5).map(c => <Link key={c.id} href={"/catalogs/" + c.id}>{c.name}</Link>)}</div></details>
-        <div className="nav-end"><Link href="/projects">Projects</Link><Link href="/offers">Offers</Link><Link href="/catalogs/custom-furniture">Custom Furniture</Link></div>
+        <details><summary><Menu size={18}/> All Catalogs <ChevronDown size={14}/></summary><div className="nav-menu"><Link href="/catalogs">Browse catalogs</Link>{mainCatalogs.map(c => <Link key={c.id} href={"/catalogs/" + c.id}>{c.name}</Link>)}</div></details>
+        {mainCatalogs.slice(0,5).map(c => <div className="category-nav" key={c.id}><Link href={"/catalogs/" + c.id}>{c.name}<ChevronDown size={14}/></Link><div className="nav-menu">{c.collections.map(s => <Link key={s.id} href={"/catalogs/" + c.id + "/" + s.id}>{s.name}</Link>)}</div></div>)}
+        <details><summary>More <ChevronDown size={14}/></summary><div className="nav-menu">{mainCatalogs.slice(5).map(c => <Link key={c.id} href={"/catalogs/" + c.id}>{c.name}</Link>)}</div></details>
+        <div className="nav-end"><Link href="/projects">Projects</Link><Link href="/offers">Offers</Link></div>
       </nav>
     </header>
     <main>{children}</main>

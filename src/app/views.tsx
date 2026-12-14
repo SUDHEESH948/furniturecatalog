@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Download, Heart, House, Maximize, Search, ShoppingBag, SlidersHorizontal, Truck, Wrench, ShieldCheck, ArrowLeftRight, X } from "lucide-react";
-import { catalogs, colours, findProducts, finishes, matches, money, offers, photo, productMatches, products, projectCategories, projects, type Catalog, type Product, type Project } from "./data";
+import { catalogs, colours, findProducts, finishes, mainCatalogs, matches, money, offers, photo, productMatches, products, projectCategories, projects, type Catalog, type Product, type Project } from "./data";
 import { Share, Tabs, WhatsApp } from "./chrome";
 import { makePdf, useShowroom } from "./showroom";
 
@@ -21,13 +21,13 @@ const heroSlides = [
 export function Home() {
   const [slide,setSlide] = useState(0);
   const current = heroSlides[slide];
-  return <><section className="hero"><Picture src={current.image} priority={slide === 0} className={slide ? "alternate-hero" : ""} sizes="100vw"/><div className="hero-content wrap"><h1>{current.title}</h1><p>{current.description}</p><div className="actions"><Link className="button primary" href={current.href}>{current.label}<ArrowRight size={19}/></Link><WhatsApp/></div><div className="dots" aria-label="Showroom slides">{heroSlides.map((item,i) => <button title={item.title} key={item.title} aria-label={item.title} aria-pressed={i === slide} onClick={() => setSlide(i)}/>)}</div></div></section><Tabs active="Catalogs"/><CatalogGrid home/></>;
+  return <><section className="hero"><Picture src={current.image} priority={slide === 0} className={slide ? "alternate-hero" : ""} sizes="100vw"/><div className="hero-content wrap"><h1>{current.title}</h1><p>{current.description}</p><div className="actions"><Link className="button primary" href={current.href}>{current.label}<ArrowRight size={19}/></Link><WhatsApp/></div><div className="dots" aria-label="Showroom slides">{heroSlides.map((item,i) => <button title={item.title} key={item.title} aria-label={item.title} aria-pressed={i === slide} onClick={() => setSlide(i)}/>)}</div></div></section><Tabs active="Catalogs"/><CatalogGrid/></>;
 }
 function Tile({ title, image, href, children }: { title: string; image: string; href: string; children: ReactNode }) {
-  return <Link className="tile" href={href}><Picture src={image} sizes="(max-width: 720px) 50vw, (max-width: 1279px) 30vw, 17vw"/><div className="tile-body"><div><h3>{title}</h3><p>{children}</p></div><span className="tile-arrow"><ArrowRight size={15}/></span></div></Link>;
+  return <Link className="tile" href={href}><Picture src={image} alt={title} sizes="(max-width: 720px) 50vw, (max-width: 1279px) 30vw, 17vw"/><div className="tile-body"><div><h3>{title}</h3><p>{children}</p></div><span className="tile-arrow"><ArrowRight size={15}/></span></div></Link>;
 }
-export function CatalogGrid({ home = false }: { home?: boolean }) {
-  return <section className="wrap catalog-section"><div className="section-title"><h2>Browse Our Catalogs</h2>{home && <Link href="/catalogs">View All Catalogs <ArrowRight size={18}/></Link>}</div><div className="catalog-grid">{catalogs.map(c => <Tile key={c.id} href={"/catalogs/" + c.id} image={c.image} title={c.name}>{c.collections.length} Collections · {findProducts(c.id).length} Products</Tile>)}</div></section>;
+export function CatalogGrid() {
+  return <section className="wrap catalog-section"><div className="section-title"><h2>Browse Our Catalogs</h2></div><div className="catalog-grid main-catalog-grid">{mainCatalogs.map(c => <Tile key={c.id} href={"/catalogs/" + c.id} image={c.image} title={c.name}>{c.collections.length} Collections · {findProducts(c.id).length} Products</Tile>)}</div></section>;
 }
 function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (query: string) => void; placeholder: string }) {
   return <label className="search-box"><Search size={17}/><input type="search" aria-label={placeholder} placeholder={placeholder} value={value} onChange={e => onChange(e.target.value)}/></label>;
